@@ -1,0 +1,146 @@
+.wardrobe-widget {
+  padding: 20px;
+  background: var(--bg-white);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.wardrobe-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 20px;
+}
+
+.wardrobe-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.wardrobe-count {
+  font-size: 13px;
+  color: var(--text-muted);
+  background: var(--bg-light);
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+.wardrobe-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex: 1;
+}
+
+.category-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: var(--bg-light);
+  border-radius: var(--radius-sm);
+  transition: background 0.2s ease;
+}
+
+.category-row:hover {
+  background: var(--bg-secondary);
+}
+
+.category-info {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.category-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.category-count {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.category-colors {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.color-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 2px solid var(--white);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.color-swatch:hover {
+  transform: scale(1.2);
+}
+
+.color-more {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+.wardrobe-action {
+  width: 100%;
+  padding: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: var(--radius-sm);
+  transition: all 0.2s ease;
+}
+
+.wardrobe-action:hover {
+  background: var(--accent);
+  color: var(--white);
+}
+
+.item-thumb {
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  object-fit: cover;
+  background: var(--white);
+  border: 2px solid var(--white);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.item-thumb:hover {
+  transform: scale(1.15);
+}
+
+.wardrobe-placeholder {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.wardrobe-placeholder .placeholder-icon {
+  font-size: 32px;
+}
+
+.wardrobe-placeholder p {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin: 0;
+}

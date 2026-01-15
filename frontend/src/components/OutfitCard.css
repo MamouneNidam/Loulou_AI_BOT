@@ -1,0 +1,354 @@
+.outfit-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 24px;
+  padding: 0;
+  margin-top: 16px;
+  overflow: hidden;
+  animation: cardReveal 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both;
+}
+
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Header */
+.outfit-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.outfit-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.outfit-title-row svg {
+  color: var(--accent-gold);
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.2) rotate(10deg); }
+}
+
+.outfit-name {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.outfit-tags {
+  display: flex;
+  gap: 8px;
+}
+
+.outfit-tag {
+  padding: 6px 12px;
+  background: var(--bg-glass);
+  border-radius: 100px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* Visual Preview Section */
+.outfit-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px;
+  background: linear-gradient(135deg, rgba(255, 107, 53, 0.03) 0%, rgba(168, 85, 247, 0.03) 100%);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.outfit-mannequin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.mannequin-item {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  background: var(--item-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.mannequin-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.mannequin-item:hover {
+  transform: scale(1.05);
+}
+
+.mannequin-item.top {
+  width: 80px;
+  height: 80px;
+  z-index: 3;
+}
+
+.mannequin-item.bottom {
+  width: 72px;
+  height: 72px;
+  margin-top: -8px;
+  z-index: 2;
+}
+
+.mannequin-item.shoes {
+  width: 64px;
+  height: 48px;
+  border-radius: 12px;
+  margin-top: -4px;
+  z-index: 1;
+}
+
+.mannequin-emoji {
+  font-size: 32px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.mannequin-item.shoes .mannequin-emoji {
+  font-size: 24px;
+}
+
+/* Color Palette */
+.outfit-palette {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.palette-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-tertiary);
+}
+
+.palette-colors {
+  display: flex;
+  gap: 6px;
+}
+
+.palette-color {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.palette-color::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, transparent 50%);
+}
+
+.palette-color:hover {
+  transform: scale(1.15);
+}
+
+/* Items List */
+.outfit-items-list {
+  padding: 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.outfit-list-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  background: var(--bg-glass);
+  border: 1px solid transparent;
+  border-radius: 14px;
+  transition: all 0.2s ease;
+  animation: itemSlide 0.4s ease-out both;
+}
+
+@keyframes itemSlide {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.outfit-list-item:hover {
+  background: var(--bg-glass-hover);
+  border-color: var(--border-subtle);
+}
+
+.list-item-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.list-item-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.list-item-type {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  font-weight: 600;
+  min-width: 80px;
+}
+
+.list-item-name {
+  font-size: 14px;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* Actions */
+.outfit-actions {
+  display: flex;
+  gap: 12px;
+  padding: 20px 24px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.outfit-action {
+  flex: 1;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.outfit-action.secondary {
+  background: var(--bg-glass);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.outfit-action.secondary:hover {
+  background: var(--bg-glass-hover);
+  color: var(--text-primary);
+  border-color: var(--border-medium);
+}
+
+.outfit-action.primary {
+  background: linear-gradient(135deg, var(--accent-warm) 0%, var(--accent-coral) 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 20px rgba(255, 107, 53, 0.3);
+}
+
+.outfit-action.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(255, 107, 53, 0.4);
+}
+
+.outfit-action.primary:active {
+  transform: translateY(0);
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .outfit-card {
+    border-radius: 20px;
+  }
+
+  .outfit-header {
+    padding: 16px 20px;
+  }
+
+  .outfit-preview {
+    padding: 20px;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .outfit-mannequin {
+    flex-direction: row;
+    gap: 12px;
+  }
+
+  .mannequin-item.top,
+  .mannequin-item.bottom {
+    width: 64px;
+    height: 64px;
+    margin: 0;
+  }
+
+  .mannequin-item.shoes {
+    width: 56px;
+    height: 42px;
+    margin: 0;
+  }
+
+  .mannequin-emoji {
+    font-size: 28px;
+  }
+
+  .outfit-palette {
+    align-items: center;
+  }
+
+  .outfit-items-list {
+    padding: 12px 20px;
+  }
+
+  .outfit-actions {
+    padding: 16px 20px;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .outfit-action {
+    padding: 12px 16px;
+  }
+}
